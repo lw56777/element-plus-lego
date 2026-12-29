@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+    "noEmit": true
+  },
+  "include": ["vitest.config.ts", "tests/**/*.ts", "packages/**/*"],
+  "exclude": ["node_modules", "dist", "play", "docs"]
+}

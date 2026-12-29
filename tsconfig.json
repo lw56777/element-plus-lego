@@ -20,5 +20,5 @@
     "jsx": "preserve"
   },
   "include": ["index.ts", "packages/**/*"],
-  "exclude": ["node_modules", "dist", "play", "docs"]
+  "exclude": ["node_modules", "dist", "play", "docs", "**/__tests__/**"]
 }
