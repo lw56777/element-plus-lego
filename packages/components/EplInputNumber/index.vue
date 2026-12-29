@@ -1,30 +1,42 @@
 <script setup lang="ts">
-import { getCurrentInstance, onMounted } from 'vue';
-import type { Ref, ComponentInstance } from 'vue';
+import { computed, getCurrentInstance, onMounted } from 'vue';
+import type { ComponentInstance } from 'vue';
 import { ElInputNumber } from 'element-plus';
-import { isNumber } from '@element-plus-lego/utils';
 
 const inputNumberRef = exposed => {
   inputNumberInstance.exposed = exposed;
 };
 const inputNumberInstance = getCurrentInstance();
-const modelValue: Ref<number | null> = defineModel({
+const modelValue = defineModel<number | string | null>({
   required: true,
 });
 
+const inputValue = computed(() => {
+  const value = modelValue.value;
+  if (typeof value === 'number') return value;
+  if (!value?.trim()) return null;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+});
+
 onMounted(() => {
-  if (!isNumber(modelValue.value) && modelValue.value !== null) {
-    modelValue.value = Number(modelValue.value) || null;
+  if (typeof modelValue.value !== 'number' && modelValue.value !== null) {
+    modelValue.value = inputValue.value;
   }
 });
 
-defineExpose({} as ComponentInstance<typeof ElInputNumber>);
+// 复用原生属性和实例方法，modelValue 由当前组件声明，以兼容接口字符串。
+type InputInstance = ComponentInstance<typeof ElInputNumber>;
+defineExpose({} as Omit<InputInstance, '$props'> & {
+  $props: Omit<InputInstance['$props'], 'modelValue'>;
+});
 </script>
 
 <template>
   <el-input-number
     :ref="inputNumberRef"
-    v-model="modelValue"
+    :model-value="inputValue"
+    @update:model-value="modelValue = $event"
     :controls="false"
     align="left"
     v-bind="$attrs"
