@@ -47,12 +47,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/element-plus-lego"
+    "url": "git+https://github.com/lw56777/element-plus-lego.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/element-plus-lego/issues"
+    "url": "https://github.com/lw56777/element-plus-lego/issues"
   },
-  "homepage": "https://github.com/yourusername/element-plus-lego#readme",
+  "homepage": "https://github.com/lw56777/element-plus-lego#readme",
   "author": "",
   "license": "MIT",
   "peerDependencies": {
