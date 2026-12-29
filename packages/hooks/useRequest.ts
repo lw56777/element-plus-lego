@@ -63,8 +63,8 @@ export function useRequest(
       .then(res => {
         result.value = isArr ? res : res[0];
         data.value = isArr
-          ? res.map(item => item?.data || item)
-          : res[0]?.data || res[0];
+          ? res.map(item => item?.data ?? item)
+          : res[0]?.data ?? res[0];
       })
       .catch(err => {
         error.value = err;
