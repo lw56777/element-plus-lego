@@ -73,7 +73,7 @@ export function useEplDialog(
           click: 'confirm',
           ...(isString(props) ? { name: props } : props),
         };
-        const { name, hidden, autoClose, click } = _props;
+        const { name, hidden, autoClose, click, ...buttonProps } = _props;
         const loading = ref(false);
 
         const onClick = async () => {
@@ -110,7 +110,7 @@ export function useEplDialog(
               type: 'primary',
               disabled: disabled.value,
               onClick,
-              ..._props,
+              ...buttonProps,
             },
             () => name,
           );
